@@ -1,0 +1,148 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Cloud Evolution — Roleplay FiveM</title>
+<meta name="description" content="Cloud Evolution: cidade de roleplay no FiveM. Banco, facções, garagens, grupos, VIPs e uma comunidade ativa.">
+<link rel="icon" href="assets/logo.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="promo">🎄 Promoção de Natal — cupom <b>CLOUD25</b> com 25% OFF na loja</div>
+
+<nav>
+  <div class="wrap">
+    <a href="#" class="logo"><img src="assets/logo.png" alt="">Cloud <span class="grad">Evolution</span></a>
+    <div class="links" id="links">
+      <a href="#features">A cidade</a>
+      <a href="#jogar">Como jogar</a>
+      <a href="#vip">VIPs</a>
+      <a href="#loja">Loja</a>
+      <a href="#faq">FAQ</a>
+    </div>
+    <a class="btn nav-cta" data-discord target="_blank" rel="noopener">Discord</a>
+    <a class="btn pri nav-cta" href="#jogar">Jogar agora</a>
+    <button class="burger" id="burger" aria-label="Menu">☰</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <div>
+      <span class="tag"><span class="dot"></span> Servidor online · Temporada 2026</span>
+      <h1>Sua história<br>evolui na <span class="grad">Cloud</span>.</h1>
+      <p>Roleplay sério no FiveM com economia equilibrada, facções organizadas, empregos legais e sistemas feitos sob medida. Entre, crie seu personagem e escreva sua trajetória.</p>
+      <div class="cta">
+        <a class="btn pri" id="btnConnect">▶ Conectar no FiveM</a>
+        <a class="btn" href="#features">Conhecer a cidade</a>
+      </div>
+      <div class="stats">
+        <div><b data-count="12000">0</b><span>cidadãos</span></div>
+        <div><b data-count="11">0</b><span>organizações</span></div>
+        <div><b>24/7</b><span>online</span></div>
+      </div>
+    </div>
+    <div class="hero-art reveal">
+      <img class="logo-big" src="assets/logo.png" alt="Cloud Evolution">
+      <div class="status">
+        <div class="st-top"><span>Status do servidor</span><span class="on">● Online</span></div>
+        <div class="players"><span id="pl">0</span><small>/<span id="mx">512</span></small></div>
+        <div class="bar"><i id="bar"></i></div>
+        <div class="ip"><code id="ipTxt"></code><button id="copy">Copiar</button></div>
+      </div>
+    </div>
+  </div>
+</header>
+
+<section id="features">
+  <div class="wrap">
+    <div class="head reveal"><small>A cidade</small><h2>Sistemas feitos para a Cloud</h2><p>Nada de script genérico: cada tela foi desenhada para o nosso RP. Veja como elas são dentro do jogo.</p></div>
+    <div class="show reveal">
+      <div class="tabs" id="tabs"></div>
+      <div class="screen">
+        <div class="screen-bar"><i></i><i></i><i></i><span id="scrTitle"></span></div>
+        <img id="scrImg" alt="">
+      </div>
+      <p class="scr-desc" id="scrDesc"></p>
+    </div>
+    <div class="grid g3 mini">
+      <div class="card reveal"><div class="ico">🏛️</div><h3>Tablet de facção</h3><p>Banco da organização, extrato, depósitos e estoque de farm e craft com hierarquia.</p></div>
+      <div class="card reveal"><div class="ico">🚔</div><h3>Polícia completa</h3><p>Arsenal por patente, kits, tablet policial e sistema de prisão e multas.</p></div>
+      <div class="card reveal"><div class="ico">⚡</div><h3>Qbox + ox</h3><p>Base moderna e otimizada: menos lag, mais jogadores ao mesmo tempo.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="jogar" class="alt">
+  <div class="wrap">
+    <div class="head reveal"><small>Como jogar</small><h2>Do zero à cidade em 4 passos</h2></div>
+    <div class="grid g4">
+      <div class="card step reveal"><span class="n grad">01</span><h3>GTA V original</h3><p>Tenha o GTA V no Steam, Epic ou Rockstar.</p></div>
+      <div class="card step reveal"><span class="n grad">02</span><h3>Instale o FiveM</h3><p>Baixe em <a href="https://fivem.net" target="_blank" rel="noopener" class="lk">fivem.net</a> e faça login.</p></div>
+      <div class="card step reveal"><span class="n grad">03</span><h3>Entre no Discord</h3><p>Leia as regras e faça sua whitelist.</p></div>
+      <div class="card step reveal"><span class="n grad">04</span><h3>Conecte</h3><p>Aperte F8 no FiveM e cole o connect do servidor.</p></div>
+    </div>
+  </div>
+</section>
+
+<section id="vip">
+  <div class="wrap">
+    <div class="head reveal"><small>VIPs</small><h2>Apoie a cidade e ganhe vantagens</h2><p>Salário VIP pago a cada 30 minutos, além do salário do seu emprego.</p></div>
+    <div class="grid g3" id="vips"></div>
+  </div>
+</section>
+
+<section id="loja" class="alt">
+  <div class="wrap">
+    <div class="head reveal"><small>Loja</small><h2>Destaques da semana</h2><p>Pagamento no Pix, entrega automática na cidade.</p></div>
+    <div class="grid g4" id="shop"></div>
+  </div>
+</section>
+
+<section>
+  <div class="wrap">
+    <div class="head reveal"><small>Organizações</small><h2>Escolha seu lado</h2></div>
+    <div class="fac reveal" id="facs"></div>
+  </div>
+</section>
+
+<section id="faq" class="tight">
+  <div class="wrap">
+    <div class="head reveal"><small>FAQ</small><h2>Perguntas frequentes</h2></div>
+    <div class="faq">
+      <details class="reveal"><summary>Preciso de whitelist para jogar?</summary><p>Sim. Entre no Discord, leia as regras e abra sua whitelist no canal indicado.</p></details>
+      <details class="reveal"><summary>Em quanto tempo recebo minha compra?</summary><p>No Pix a aprovação é na hora e o item é entregue na próxima vez que você entrar na cidade.</p></details>
+      <details class="reveal"><summary>O VIP renova sozinho?</summary><p>Não. Cada VIP dura 30 dias e você escolhe se quer renovar.</p></details>
+      <details class="reveal"><summary>Tive um problema, como falo com a staff?</summary><p>Abra um ticket no Discord. A equipe responde todos os dias.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="tight">
+  <div class="wrap">
+    <div class="dc reveal">
+      <img src="assets/logo.png" alt="">
+      <h2>Faça parte da <span class="grad">comunidade</span></h2>
+      <p>Novidades, eventos, sorteios e suporte — tudo acontece no nosso Discord.</p>
+      <a class="btn pri" data-discord target="_blank" rel="noopener">Entrar no Discord</a>
+    </div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <span>© 2026 Cloud Evolution. Não afiliado à Rockstar Games ou Take-Two.</span>
+    <span>Feito pela comunidade ☁️</span>
+  </div>
+</footer>
+
+<div class="lightbox" id="lb"><img alt=""></div>
+
+<script src="config.js"></script>
+<script src="app.js"></script>
+</body>
+</html>
