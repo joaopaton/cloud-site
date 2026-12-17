@@ -116,3 +116,21 @@ $('btnCancelar').onclick = () => enviar('cancelar');
 document.addEventListener('keydown', (e) => {
     if (e.key === 'Escape' && dados) enviar('cancelar');
 });
+
+// Fora do jogo (navegador): abre com dados de exemplo para ver a tela.
+if (typeof GetParentResourceName !== 'function') {
+    abrir(
+        {
+            titulo: 'Banco Fleeca',
+            raio: 25,
+            semRefem: { min: 2, max: 4, policia: 4, policiaMax: 6 },
+            comRefem: { min: 3, max: 6, policia: 6, policiaMax: 8 },
+        },
+        [
+            { src: 1, nome: 'Ana Paiva', passaporte: 12, metros: 3, grupo: true },
+            { src: 2, nome: 'Bruno Lopes', passaporte: 27, metros: 8, grupo: true },
+            { src: 3, nome: 'Kelly Souza', passaporte: 41, metros: 14, grupo: false },
+            { src: 4, nome: 'Igor Matos', passaporte: 58, metros: 31, grupo: true, longe: true },
+        ],
+    );
+}
