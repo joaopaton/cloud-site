@@ -1,5 +1,5 @@
 // ============================================================
-//  Cloud Evolution — tudo que muda com frequência fica aqui.
+//  Cloud Evolution: tudo que muda com frequência fica aqui.
 // ============================================================
 window.CLOUD = {
   connect: 'cfx.re/join/xxxxxx',          // TODO: código real do servidor
@@ -9,7 +9,7 @@ window.CLOUD = {
   // Prints em assets/prints/ (tirados das NUIs com dados de exemplo)
   features: [
     { id: 'banco', nome: 'Banco', img: 'banco.png', desc: 'Saldo, saque, depósito, transferências entre jogadores, extrato completo e conta da empresa.' },
-    { id: 'pausemenu', nome: 'Menu de pausa', img: 'pausemenu.png', desc: 'Seu personagem, emprego, facção e dinheiro num só lugar — e quantas pessoas estão na cidade.' },
+    { id: 'pausemenu', nome: 'Menu de pausa', img: 'pausemenu.png', desc: 'Seu personagem, emprego, facção e dinheiro num só lugar, e quantas pessoas estão na cidade.' },
     { id: 'party', nome: 'Grupos', img: 'party.png', desc: 'Monte grupo com os amigos: nomes na tela, contorno pelas paredes e blip no mapa.' },
     { id: 'garagens', nome: 'Garagens', img: 'garagens.png', desc: 'Veja motor, lataria e gasolina de cada veículo, retire, guarde ou libere no pátio.' },
     { id: 'spawn', nome: 'Spawn', img: 'spawn.png', desc: 'Escolha onde nascer com prévia da câmera: última localização, casa, praça, metrô, hospital, aeroporto, Sandy Shores ou Paleto Bay.' },
