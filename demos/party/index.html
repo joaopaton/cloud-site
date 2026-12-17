@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>cloud_party</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="painel" class="oculto">
+        <header class="topo">
+            <div class="icone">
+                <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+            </div>
+            <div class="titulo">
+                <h1>Grupos</h1>
+                <span id="subtitulo">Sem grupo</span>
+            </div>
+            <button class="fechar" id="btnFechar" title="Fechar (ESC)">
+                <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+            </button>
+        </header>
+
+        <nav class="abas">
+            <button data-aba="explorar">Explorar <b id="nExplorar">0</b></button>
+            <button data-aba="meu">Meu grupo <b id="nMeu">0</b></button>
+        </nav>
+
+        <div id="convite" class="convite oculto">
+            <p><b id="conviteDe"></b> te convidou para <b id="conviteGrupo"></b></p>
+            <div class="linha">
+                <button class="btn principal" id="btnAceitar">Aceitar</button>
+                <button class="btn" id="btnRecusar">Recusar</button>
+            </div>
+        </div>
+
+        <!-- EXPLORAR -->
+        <section id="abaExplorar" class="aba">
+            <div class="campo">
+                <svg viewBox="0 0 24 24"><circle cx="11" cy="11" r="7"/><path d="m21 21-4.3-4.3"/></svg>
+                <input id="busca" placeholder="Pesquisar grupos" maxlength="20">
+            </div>
+
+            <button class="btn largo" id="btnNovo">+ Criar grupo</button>
+            <form id="formCriar" class="cartao oculto" autocomplete="off">
+                <input id="criarNome" placeholder="Nome do grupo">
+                <input id="criarSenha" placeholder="Senha (opcional)" type="password">
+                <div class="linha">
+                    <button class="btn principal" type="submit">Criar</button>
+                    <button class="btn" type="button" id="btnCancelarCriar">Cancelar</button>
+                </div>
+            </form>
+
+            <h2>Grupos abertos <b id="nLista">0</b></h2>
+            <ul id="lista" class="lista"></ul>
+        </section>
+
+        <!-- MEU GRUPO -->
+        <section id="abaMeu" class="aba">
+            <div id="semGrupo" class="vazio">
+                <p>Você não está em um grupo.</p>
+                <span>Crie um ou entre em um grupo aberto para ver seus aliados na tela.</span>
+                <button class="btn principal" id="btnIrExplorar">Explorar grupos</button>
+            </div>
+
+            <div id="comGrupo" class="oculto">
+                <form id="formConvidar" class="campo convidar" autocomplete="off">
+                    <svg viewBox="0 0 24 24"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M19 8v6M22 11h-6"/></svg>
+                    <input id="convidarId" placeholder="Passaporte para convidar" inputmode="numeric" maxlength="8">
+                    <button class="mini" type="submit" title="Convidar">
+                        <svg viewBox="0 0 24 24"><path d="M5 12h14M12 5v14"/></svg>
+                    </button>
+                </form>
+
+                <div class="cartao opcoes">
+                    <label class="opcao">
+                        <span><b>Nomes na tela</b><small>Nome em cima da cabeça dos membros</small></span>
+                        <input type="checkbox" data-opcao="nomes"><i></i>
+                    </label>
+                    <label class="opcao">
+                        <span><b>Contorno</b><small>Silhueta visível através de paredes</small></span>
+                        <input type="checkbox" data-opcao="contorno"><i></i>
+                    </label>
+                    <label class="opcao">
+                        <span><b>Blip no mapa</b><small>Membros no radar e no mapa</small></span>
+                        <input type="checkbox" data-opcao="blips"><i></i>
+                    </label>
+                </div>
+
+                <h2>Membros <b id="nMembros">0/0</b></h2>
+                <ul id="membros" class="lista"></ul>
+            </div>
+        </section>
+
+        <footer class="rodape">
+            <button class="btn perigo largo oculto" id="btnSair">
+                <svg viewBox="0 0 24 24"><path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4M16 17l5-5-5-5M21 12H9"/></svg>
+                Sair do grupo
+            </button>
+            <span id="dica" class="dica">Entrar em outro grupo tira você do atual.</span>
+        </footer>
+    </div>
+
+    <script src="app.js"></script>
+</body>
+</html>

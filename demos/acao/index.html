@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>cloud_acao</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="tablet" class="oculto">
+        <div class="tela">
+            <header class="topo">
+                <div>
+                    <h1 id="titulo">Ação</h1>
+                    <span class="sub">Escolha quem vai participar</span>
+                </div>
+                <button class="fechar" id="btnCancelar" title="Cancelar (ESC)">&times;</button>
+            </header>
+
+            <div id="modo" class="modo oculto">
+                <button data-refem="0" class="ativo">Sem refém</button>
+                <button data-refem="1">Com refém</button>
+            </div>
+
+            <div class="resumo">
+                <div><span class="rotulo">Participantes</span><b id="contagem">1</b></div>
+                <div><span class="rotulo">Bandidos</span><b><span id="minimo">1</span> a <span id="maximo">1</span></b></div>
+                <div><span class="rotulo">Policiais</span><b><span id="policia">0</span> a <span id="policiaMax">0</span></b></div>
+            </div>
+
+            <div class="acoes">
+                <button class="btn" id="btnGrupo">Selecionar meu grupo</button>
+                <button class="btn" id="btnLimpar">Limpar</button>
+            </div>
+
+            <ul id="lista" class="lista"></ul>
+            <p id="vazio" class="vazio oculto">Ninguém no perímetro. Chegue mais perto com a equipe.</p>
+
+            <p class="nota">Você já conta como participante. Todos precisam estar a até <b id="raio">0</b> m do local.</p>
+            <p id="erro" class="erro"></p>
+
+            <button class="btn principal" id="btnConfirmar">Começar ação</button>
+        </div>
+    </div>
+    <script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,92 @@
+/* cloud_concessionaria: painel da concessionária no estilo do cloud_garagens/cloud_spawn (ciano -> azul). Sem fontes externas. */
+* { box-sizing: border-box; margin: 0; padding: 0; }
+html, body { width: 100%; height: 100%; background: transparent; overflow: hidden; user-select: none; }
+body {
+    font-family: 'Segoe UI', 'Roboto', system-ui, sans-serif;
+    color: #e8f4fa;
+    -webkit-font-smoothing: antialiased;
+}
+button { font: inherit; color: inherit; border: 0; background: none; cursor: pointer; outline: none; }
+
+#painel {
+    position: fixed;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: min(760px, 94vw);
+    max-height: 86vh;
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+    padding: 22px;
+    background: linear-gradient(160deg, rgba(8, 26, 44, 0.93), rgba(4, 10, 18, 0.95));
+    border: 1px solid rgba(0, 203, 230, 0.18);
+    border-radius: 18px;
+    box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+    animation: entrar 0.3s ease-out;
+}
+#painel[hidden] { display: none; }
+@keyframes entrar {
+    from { opacity: 0; transform: translate(-50%, calc(-50% + 16px)); }
+    to   { opacity: 1; transform: translate(-50%, -50%); }
+}
+
+header { display: flex; align-items: center; gap: 14px; }
+.selo { width: 46px; height: 46px; display: grid; place-items: center; border-radius: 12px;
+    background: linear-gradient(135deg, rgba(0, 203, 230, 0.25), rgba(0, 132, 193, 0.12)); }
+.selo svg { width: 24px; height: 24px; fill: #00cbe6; }
+header h1 { font-size: 18px; font-weight: 700; letter-spacing: 0.06em; text-transform: uppercase; }
+header p { font-size: 12px; color: #7fa3b8; margin-top: 2px; }
+
+#abas { display: flex; gap: 6px; padding: 4px; border-radius: 12px; background: rgba(255, 255, 255, 0.04); }
+#abas button { flex: 1; height: 36px; border-radius: 9px; font-size: 13px; font-weight: 600; color: #7fa3b8; transition: background 0.15s, color 0.15s; }
+#abas button:hover { color: #e8f4fa; }
+#abas button.ativa { background: linear-gradient(90deg, rgba(0, 203, 230, 0.28), rgba(0, 132, 193, 0.14)); color: #fff; }
+
+#grade { display: grid; gap: 10px; overflow-y: auto; padding-right: 4px; min-height: 120px; }
+#grade { grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); max-height: 52vh; }
+#grade::-webkit-scrollbar { width: 4px; }
+#grade::-webkit-scrollbar-thumb { background: rgba(0, 203, 230, 0.35); border-radius: 4px; }
+
+.card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 6px;
+    padding: 12px;
+    border-radius: 12px;
+    background: rgba(255, 255, 255, 0.035);
+    border: 1px solid transparent;
+    text-align: center;
+    transition: background 0.15s, border-color 0.15s;
+}
+.card:hover { background: rgba(0, 203, 230, 0.08); border-color: rgba(0, 203, 230, 0.55); }
+.card strong { font-size: 14px; }
+.info { font-size: 11px; color: #7fa3b8; }
+
+.foto { width: 100%; height: 70px; display: grid; place-items: center; border-radius: 9px;
+    background: radial-gradient(circle at 50% 60%, rgba(0, 203, 230, 0.14), transparent 70%); }
+.foto svg { width: 30px; height: 30px; fill: #3d6a80; }
+.foto img { max-width: 92%; max-height: 64px; object-fit: contain; filter: drop-shadow(0 4px 8px rgba(0, 0, 0, 0.5)); }
+
+.card.bloqueado { opacity: 0.45; cursor: not-allowed; }
+.card.bloqueado:hover { background: rgba(255, 255, 255, 0.035); border-color: transparent; }
+
+footer { display: flex; gap: 8px; }
+footer button { flex: 1; height: 42px; border-radius: 10px; font-size: 13px; font-weight: 600;
+    background: rgba(255, 255, 255, 0.05); transition: background 0.15s; }
+footer button:hover { background: rgba(0, 203, 230, 0.18); }
+#fechar { color: #97a3b3; }
+
+#busca { height: 38px; padding: 0 12px; border-radius: 10px; border: 1px solid rgba(0, 203, 230, 0.18);
+    background: rgba(255, 255, 255, 0.04); color: #e8f4fa; font: inherit; font-size: 13px; outline: none; }
+#busca:focus { border-color: rgba(0, 203, 230, 0.55); }
+.preco { font-size: 13px; font-weight: 700; color: #00cbe6; }
+.vazio { grid-column: 1 / -1; text-align: center; color: #7fa3b8; font-size: 13px; padding: 30px 0; }
+
+#filtros { display: flex; gap: 8px; align-items: center; flex-wrap: wrap; }
+#filtros #busca { flex: 1 1 200px; }
+#filtros select { height: 38px; padding: 0 10px; border-radius: 10px; border: 1px solid rgba(0, 203, 230, 0.18);
+    background: #0b1c2c; color: #e8f4fa; font: inherit; font-size: 13px; outline: none; cursor: pointer; }
+#filtros select:focus { border-color: rgba(0, 203, 230, 0.55); }
+#contagem { font-size: 11px; color: #7fa3b8; margin-top: -6px; }

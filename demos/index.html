@@ -1,0 +1,47 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Demos | Cloud Evolution</title>
+<link rel="icon" href="../assets/logo.png">
+<link href="https://fonts.googleapis.com/css2?family=Sora:wght@400;600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../style.css">
+<style>
+  .demos-head { padding: 60px 0 10px }
+  .demos-head h1 { font-size: clamp(32px, 5vw, 48px); margin: 10px 0 }
+  .demos-head p { color: var(--mut); max-width: 640px }
+  .demo-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(280px, 1fr)); gap: 18px; padding: 30px 0 80px }
+  .demo { display: flex; flex-direction: column; padding: 0; overflow: hidden; color: inherit; text-decoration: none }
+  .demo .thumb { aspect-ratio: 16 / 9; background: #0a0f18 center / cover no-repeat; border-bottom: 1px solid var(--line); display: grid; place-items: center; font-size: 42px }
+  .demo .body { padding: 18px 20px 22px }
+  .demo .body span { color: var(--c1); font-size: 14px; font-weight: 600 }
+</style>
+</head>
+<body>
+<nav>
+  <div class="wrap">
+    <a href="../" class="logo"><img src="../assets/logo.png" alt="">Cloud <span class="grad">Evolution</span></a>
+    <a class="btn nav-cta" href="../">← Voltar ao site</a>
+  </div>
+</nav>
+
+<main class="wrap">
+  <div class="demos-head">
+    <span class="tag"><span class="dot"></span> Em desenvolvimento</span>
+    <h1>Demos das <span class="grad">interfaces</span></h1>
+    <p>As telas do servidor rodando no navegador, com dados de exemplo. Pode clicar em tudo: nada aqui mexe no jogo.</p>
+  </div>
+
+  <div class="demo-grid">
+    <a class="card demo" href="tablet-faccao/"><div class="thumb" style="background-image:url(../assets/prints/tablet-faccao.png)"></div><div class="body"><h3>Tablet da facção</h3><p>Membros, mural, parcerias, banco, estoque e fabricação.</p><span>Abrir demo →</span></div></a>
+    <a class="card demo" href="tablet-policia/"><div class="thumb" style="background-image:url(../assets/prints/tablet-policia.png)"></div><div class="body"><h3>Tablet da polícia</h3><p>Ocorrências, fichas e gestão da corporação.</p><span>Abrir demo →</span></div></a>
+    <a class="card demo" href="spawn/"><div class="thumb" style="background-image:url(../assets/prints/spawn.png)"></div><div class="body"><h3>Menu de spawn</h3><p>Escolha onde nascer na cidade.</p><span>Abrir demo →</span></div></a>
+    <a class="card demo" href="banco/"><div class="thumb" style="background-image:url(../assets/prints/banco.png)"></div><div class="body"><h3>Banco</h3><p>Saldo, transferências, extrato e contas de empresa.</p><span>Abrir demo →</span></div></a>
+    <a class="card demo" href="concessionaria/"><div class="thumb">🚗</div><div class="body"><h3>Concessionária</h3><p>Catálogo de veículos por categoria.</p><span>Abrir demo →</span></div></a>
+    <a class="card demo" href="acao/"><div class="thumb">🎯</div><div class="body"><h3>Ações</h3><p>Tablet de equipe para as ações e roubos.</p><span>Abrir demo →</span></div></a>
+    <a class="card demo" href="party/"><div class="thumb" style="background-image:url(../assets/prints/party.png)"></div><div class="body"><h3>Party</h3><p>Grupos de jogadores.</p><span>Abrir demo →</span></div></a>
+  </div>
+</main>
+</body>
+</html>

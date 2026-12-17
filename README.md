@@ -35,6 +35,16 @@ Tiradas da logo e das NUIs do servidor (`cloud_banco`, `cloud_spawn`, `cloud_pau
 
 `assets/prints/` são as NUIs do repositório `cloud-qbox` abertas no navegador com dados de exemplo (Edge headless, 2400×1350). Prints tirados dentro do jogo ficam melhores: é só trocar o arquivo com o mesmo nome.
 
+## Demos
+
+`demos/` tem as NUIs do `cloud-qbox` rodando no navegador com dados de exemplo (só HTML/JS/CSS, nada de Lua). Para atualizar depois de mexer nas telas:
+
+```
+node atualizar-demos.mjs ../cloud-qbox
+```
+
+O script compila os tablets e copia tudo para `demos/`. Depois é só commitar e dar push.
+
 ## Publicar
 
 Funciona em qualquer hospedagem estática: GitHub Pages, Vercel ou Netlify.

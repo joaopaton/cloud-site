@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <title>cloud_banco</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div id="banco" class="oculto">
+        <!-- topo -->
+        <header class="cartao topo">
+            <div class="marca">
+                <div class="logo">
+                    <svg viewBox="0 0 24 24"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/></svg>
+                </div>
+                <div>
+                    <h1>Banco Cloud</h1>
+                    <span id="local">Agência</span>
+                </div>
+            </div>
+
+            <nav class="abas">
+                <button data-aba="inicio" title="Início">
+                    <svg viewBox="0 0 24 24"><path d="M3 11 12 4l9 7"/><path d="M5 10v10h14V10"/></svg><span>Início</span>
+                </button>
+                <button data-aba="extrato" title="Extrato">
+                    <svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg><span>Extrato</span>
+                </button>
+                <button data-aba="transferir" title="Transferir">
+                    <svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg><span>Transferir</span>
+                </button>
+                <button data-aba="empresa" title="Empresa" id="abaEmpresaBtn" class="oculto">
+                    <svg viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg><span>Empresa</span>
+                </button>
+            </nav>
+
+            <div class="quem">
+                <div class="quemTexto">
+                    <b id="nome">—</b>
+                    <small>Passaporte <span id="passaporte">—</span></small>
+                </div>
+                <button class="fechar" id="fechar" title="Fechar (ESC)">
+                    <svg viewBox="0 0 24 24"><path d="M18 6 6 18M6 6l12 12"/></svg>
+                </button>
+            </div>
+        </header>
+
+        <main class="cartao corpo">
+            <!-- INÍCIO -->
+            <section class="aba" id="aba-inicio">
+                <div class="grade">
+                    <div class="saldo">
+                        <span class="rotulo">Saldo em conta</span>
+                        <strong id="saldo">$ 0</strong>
+                        <div class="saldoRodape">
+                            <span><svg viewBox="0 0 24 24"><rect x="2" y="6" width="20" height="13" rx="2"/><path d="M16 12h2"/></svg>Carteira <b id="carteira">$ 0</b></span>
+                        </div>
+                        <svg class="marcaDagua" viewBox="0 0 24 24"><path d="M3 10 12 4l9 6"/><path d="M5 10v8M9.5 10v8M14.5 10v8M19 10v8"/><path d="M3 20h18"/></svg>
+                    </div>
+
+                    <form class="operacao" data-conta="pessoal" autocomplete="off"></form>
+                </div>
+
+                <div class="secao">
+                    <h2>Últimas movimentações</h2>
+                    <button class="link" data-ir="extrato">Ver extrato completo</button>
+                </div>
+                <ul class="movimentos" id="ultimos"></ul>
+            </section>
+
+            <!-- EXTRATO -->
+            <section class="aba" id="aba-extrato">
+                <div class="secao">
+                    <div class="tituloSecao">
+                        <div class="iconeSecao"><svg viewBox="0 0 24 24"><path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/></svg></div>
+                        <div><h2>Extrato</h2><small>Movimentações da sua conta</small></div>
+                    </div>
+                    <div class="filtros">
+                        <div class="seg" id="filtroTipo">
+                            <button data-filtro="todos" class="ativo">Todos</button>
+                            <button data-filtro="entrada">Entradas</button>
+                            <button data-filtro="saida">Saídas</button>
+                        </div>
+                        <input id="busca" class="campo" placeholder="Pesquisar">
+                    </div>
+                </div>
+                <div class="tabela">
+                    <div class="cabecalho"><span>Tipo</span><span>Descrição</span><span>De / Para</span><span>Valor</span><span>Data e horário</span></div>
+                    <div class="linhas" id="extrato"></div>
+                </div>
+            </section>
+
+            <!-- TRANSFERIR -->
+            <section class="aba" id="aba-transferir">
+                <div class="tituloSecao">
+                    <div class="iconeSecao"><svg viewBox="0 0 24 24"><path d="M4 8h14l-4-4M20 16H6l4 4"/></svg></div>
+                    <div><h2>Transferir</h2><small>Para qualquer passaporte, mesmo fora da cidade</small></div>
+                </div>
+
+                <form id="formTransferir" class="transferir" autocomplete="off">
+                    <label>Passaporte de quem recebe
+                        <input name="passaporte" class="campo" inputmode="numeric" maxlength="9" placeholder="Ex.: 25438">
+                    </label>
+                    <label>Valor
+                        <input name="valor" class="campo grande" inputmode="numeric" placeholder="$ 0">
+                    </label>
+                    <label>Descrição <i>(opcional)</i>
+                        <input name="descricao" class="campo" maxlength="60" placeholder="Ex.: aluguel">
+                    </label>
+                    <button class="btn principal" type="submit">Continuar</button>
+                </form>
+
+                <div id="confirmar" class="confirmar oculto">
+                    <span class="rotulo">Você vai transferir</span>
+                    <strong id="confValor">$ 0</strong>
+                    <div class="para">
+                        <div class="avatar" id="confIniciais">?</div>
+                        <div>
+                            <b id="confNome">—</b>
+                            <small>Passaporte <span id="confPass">—</span> · <span id="confStatus">—</span></small>
+                        </div>
+                    </div>
+                    <div class="linha">
+                        <button class="btn" id="confVoltar" type="button">Voltar</button>
+                        <button class="btn principal" id="confOk" type="button">Confirmar transferência</button>
+                    </div>
+                </div>
+            </section>
+
+            <!-- EMPRESA -->
+            <section class="aba" id="aba-empresa">
+                <div class="grade">
+                    <div class="saldo empresa">
+                        <span class="rotulo">Conta da empresa · <b id="empNome">—</b></span>
+                        <strong id="empSaldo">$ 0</strong>
+                        <div class="saldoRodape"><span>Só o chefe vê e mexe nesta conta</span></div>
+                        <svg class="marcaDagua" viewBox="0 0 24 24"><rect x="3" y="7" width="18" height="13" rx="2"/><path d="M9 7V5a2 2 0 0 1 2-2h2a2 2 0 0 1 2 2v2M3 13h18"/></svg>
+                    </div>
+                    <form class="operacao" data-conta="empresa" autocomplete="off"></form>
+                </div>
+                <div class="secao"><h2>Movimentações da empresa</h2></div>
+                <ul class="movimentos" id="empExtrato"></ul>
+            </section>
+        </main>
+    </div>
+
+    <template id="tplOperacao">
+        <div class="seg operacaoTipo">
+            <button type="button" data-op="sacar" class="ativo">Sacar</button>
+            <button type="button" data-op="depositar">Depositar</button>
+        </div>
+        <input name="valor" class="campo grande" inputmode="numeric" placeholder="$ 0">
+        <div class="rapidos"></div>
+        <small class="aviso oculto">Depósito só nas agências</small>
+        <button class="btn principal" type="submit">Sacar</button>
+    </template>
+
+    <script src="app.js"></script>
+</body>
+</html>
