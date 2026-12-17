@@ -12,7 +12,9 @@ window.CLOUD = {
     { id: 'pausemenu', nome: 'Menu de pausa', img: 'pausemenu.png', desc: 'Seu personagem, emprego, facção e dinheiro num só lugar — e quantas pessoas estão na cidade.' },
     { id: 'party', nome: 'Grupos', img: 'party.png', desc: 'Monte grupo com os amigos: nomes na tela, contorno pelas paredes e blip no mapa.' },
     { id: 'garagens', nome: 'Garagens', img: 'garagens.png', desc: 'Veja motor, lataria e gasolina de cada veículo, retire, guarde ou libere no pátio.' },
-    { id: 'spawn', nome: 'Spawn', img: 'spawn.png', desc: 'Escolha onde nascer: última localização, praça, aeroporto ou Paleto Bay.' },
+    { id: 'spawn', nome: 'Spawn', img: 'spawn.png', desc: 'Escolha onde nascer com prévia da câmera: última localização, casa, praça, metrô, hospital, aeroporto, Sandy Shores ou Paleto Bay.' },
+    { id: 'tablet-faccao', nome: 'Tablet de facção', img: 'tablet-faccao.png', desc: 'Mural, banco, estoque de farm e craft, membros, recrutamento, disciplina e registros da facção.' },
+    { id: 'tablet-policia', nome: 'Tablet policial', img: 'tablet-policia.png', desc: 'Ocorrências, multas e prisões, efetivo por patente, recrutamento, disciplina e registros.' },
     { id: 'policia', nome: 'Arsenal policial', img: 'policia.png', desc: 'Armamento e kits liberados conforme a patente do policial.' },
   ],
 
